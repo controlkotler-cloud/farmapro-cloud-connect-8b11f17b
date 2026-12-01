@@ -898,6 +898,9 @@ export default function Rebotica() {
                   Una vez por temporada, entre todas las aperturas del trimestre, sorteamos una Auditoría Farmacia
                   Silenciosa completa: visita, informe y plan de acción.
                 </p>
+                <p className="mt-2 max-w-[52em] text-[13px] text-[#8f9b8c]">
+                  Sujeta a disponibilidad: si no puede hacerse, la cambiamos por otro premio de igual o mayor valor.
+                </p>
               </div>
               <span className="justify-self-start rounded-full bg-[#0B0F0B] px-3.5 py-1.5 text-[11px] font-bold tracking-[0.06em] text-[#ffd968] lg:justify-self-auto">
                 valorada en 360 €+
