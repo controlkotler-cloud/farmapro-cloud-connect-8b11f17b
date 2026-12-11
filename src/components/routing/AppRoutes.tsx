@@ -22,6 +22,7 @@ const Recursos = named(() => import("@/pages/Recursos"), "Recursos");
 const VaultMasterclass = lazy(() => import("@/pages/VaultMasterclass"));
 const VaultMasterclassProtocolo = lazy(() => import("@/pages/VaultMasterclassProtocolo"));
 const VaultMasterclassWhatsapp = lazy(() => import("@/pages/VaultMasterclassWhatsapp"));
+const VaultMasterclassNumeros = lazy(() => import("@/pages/VaultMasterclassNumeros"));
 const ResetPassword = named(() => import("@/pages/ResetPassword"), "ResetPassword");
 const AvisoLegal = named(() => import("@/pages/Legal"), "AvisoLegal");
 const PoliticaPrivacidad = named(() => import("@/pages/Legal"), "PoliticaPrivacidad");
@@ -225,6 +226,11 @@ export const AppRoutes = () => {
       <Route path="/vault/masterclass-whatsapp-mostrador" element={
         <ProtectedRoute>
           <VaultMasterclassWhatsapp />
+        </ProtectedRoute>
+      } />
+      <Route path="/vault/masterclass-numeros-titular" element={
+        <ProtectedRoute>
+          <VaultMasterclassNumeros />
         </ProtectedRoute>
       } />
       <Route path="/comunidad" element={
