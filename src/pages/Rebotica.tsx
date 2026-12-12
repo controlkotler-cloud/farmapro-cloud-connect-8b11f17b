@@ -46,6 +46,9 @@ interface ReboticaReward {
   descripcion: string | null;
   tipo: string;
   plan_comp_until: string | null;
+  // Fichero (plantilla) o ruta /vault/ (masterclass) que entrega el premio.
+  // Viene de la BD: la plantilla exclusiva cambia cada trimestre.
+  contenido_ref: string | null;
 }
 
 const fmtFecha = (iso: string | null) =>
@@ -60,13 +63,15 @@ const rewardAction = (r: ReboticaReward): { to: string; label: string; external?
     // Cada cajón puede traer una masterclass distinta: la ruta va en la
     // descripción del premio en BD. Sin ruta, la 1 (premios de sept. y oct.).
     const ruta = r.descripcion?.match(/\/vault\/[a-z0-9-]+/)?.[0];
-    return { to: ruta ?? '/vault/masterclass-5-palancas', label: 'Ver la masterclass' };
+    return { to: r.contenido_ref ?? ruta ?? '/vault/masterclass-5-palancas', label: 'Ver la masterclass' };
   }
   // `external` = fichero de Storage, se firma al pulsar. NO es un enlace
   // directo: el fichero vive en un bucket privado desde el 15-09-2026 y antes
   // se bajaba sin cuenta con solo saber la URL (el sufijo aleatorio del nombre
   // era justo eso, confiar en que nadie la publicase).
-  if (t.startsWith('plantilla')) return { to: 'vault-termometro-cliente-nps-k7q2.xlsx', label: 'Descargar la plantilla', external: true };
+  if (t.startsWith('plantilla')) {
+    return { to: r.contenido_ref ?? 'vault-termometro-cliente-nps-k7q2.xlsx', label: 'Descargar la plantilla', external: true };
+  }
   if (t.startsWith('recurso premium')) {
     return r.resource_id
       ? { to: '/recursos', label: 'Ir a Recursos' }
